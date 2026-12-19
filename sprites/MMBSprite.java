@@ -9,8 +9,8 @@ public class MMBSprite implements DisplayableSprite {
 	private static Image image;	
 	private double centerX = 0;
 	private double centerY = 0;
-	private double width = 50;
-	private double height = 50;
+	private double width = 75;
+	private double height = 75;
 	private boolean dispose = false;	
 
 	private final double VELOCITY = 200;
