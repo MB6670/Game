@@ -7,14 +7,6 @@ import java.util.ArrayList;
 
 import javax.imageio.ImageIO;
 
-interface Background {
-	double getShiftX();
-	double getShiftY();
-	void setShiftX(double shiftX);
-	void setShiftY(double shiftY);
-	void update(Universe universe, long actual_delta_time);
-}
-
 public class MMBBackground implements Background {
 	protected static int TILE_WIDTH = 50;
 	protected static int TILE_HEIGHT = 50;

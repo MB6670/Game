@@ -606,71 +606,74 @@ public class AnimationFrame extends JFrame {
 		 */
 		private void paintBackground(Graphics g, Background background) {
 
-			if ((g == null) || (background == null)) {
-				return;
-			}
+    if (g == null || background == null || scale <= 0) {
+        return;
+    }
 
-			//what tile covers the top-left corner?
-			double logicalLeft = (logicalCenterX  - (screenOffsetX / scale) - background.getShiftX());
-			double logicalTop =  (logicalCenterY - (screenOffsetY / scale) - background.getShiftY()) ;
+    g.setColor(Color.GRAY);
+    g.fillRect(0, 0, screenWidth, screenHeight);
 
-			Tile firstTile = getBackgroundTile(background, 0, 0);
-			if (firstTile == null) {
-				g.setColor(Color.GRAY);
-				g.fillRect(0, 0, screenWidth, screenHeight);
-				return;
-			}
-			int row = firstTile.getHeight() > 0
-					? (int) Math.floor((logicalTop - background.getShiftY() - firstTile.getMinY()) / firstTile.getHeight())
-					: 0;
-			int col = firstTile.getWidth() > 0
-					? (int) Math.floor((logicalLeft - firstTile.getMinX()) / firstTile.getWidth())
-					: 0;
-			Tile tile = getBackgroundTile(background, col, row);
+    Tile firstTile = getBackgroundTile(background, 0, 0);
 
-			boolean rowDrawn = false;
-			boolean screenDrawn = false;
-			while (screenDrawn == false) {
-				while (rowDrawn == false) {
-					tile = getBackgroundTile(background, col, row);
-					if (tile == null) {
-						g.setColor(Color.GRAY);
-						g.fillRect(0, 0, screenWidth, screenHeight);
-						return;
-					}
-					if (tile.getWidth() <= 0 || tile.getHeight() <= 0) {
-						//no increase in width; will cause an infinite loop, so consider this screen to be done
-						g.setColor(Color.GRAY);
-						g.fillRect(0,0, screenWidth, screenHeight);					
-						rowDrawn = true;
-						screenDrawn = true;						
-					}
-					else {
-						int width = translateToScreenX(tile.getMinX() + tile.getWidth()) - translateToScreenX(tile.getMinX());
-						int height = translateToScreenY(tile.getMinY() + tile.getHeight()) - translateToScreenY(tile.getMinY());
-						g.drawImage(tile.getImage(), translateToScreenX(tile.getMinX() + background.getShiftX()), translateToScreenY(tile.getMinY() + background.getShiftY()), width, height, null);
-					}					
-					//does the RHE of this tile extend past the RHE of the visible area?
-					if (translateToScreenX(tile.getMinX() + background.getShiftX() + tile.getWidth()) > screenWidth || tile.isOutOfBounds()) {
-						rowDrawn = true;
-					}
-					else {
-						col++;
-					}
-				}
-				//does the bottom edge of this tile extend past the bottom edge of the visible area?
-				if (translateToScreenY(tile.getMinY() + background.getShiftY() + tile.getHeight()) > screenHeight || tile.isOutOfBounds()) {
-					screenDrawn = true;
-				}
-				else {
-					col = firstTile.getWidth() > 0
-							? (int) Math.floor((logicalLeft - firstTile.getMinX()) / firstTile.getWidth())
-							: 0;
-					row++;
-					rowDrawn = false;
-				}
-			}
-		}				
+    if (firstTile == null || firstTile.getWidth() <= 0 || firstTile.getHeight() <= 0) {
+        return;
+    }
+
+    double shiftX = background.getShiftX();
+    double shiftY = background.getShiftY();
+
+    double logicalLeft = logicalCenterX - screenOffsetX / scale;
+    double logicalTop = logicalCenterY - screenOffsetY / scale;
+
+    int startCol = (int) Math.floor(
+        (logicalLeft - shiftX) / firstTile.getWidth()
+    );
+
+    int startRow = (int) Math.floor(
+        (logicalTop - shiftY) / firstTile.getHeight()
+    );
+
+    int colsToDraw = (int) Math.ceil(
+        screenWidth / (scale * firstTile.getWidth())
+    ) + 2;
+
+    int rowsToDraw = (int) Math.ceil(
+        screenHeight / (scale * firstTile.getHeight())
+    ) + 2;
+
+    for (int row = startRow; row < startRow + rowsToDraw; row++) {
+
+        for (int col = startCol; col < startCol + colsToDraw; col++) {
+
+            Tile tile = getBackgroundTile(background, col, row);
+
+            if (tile == null || tile.isOutOfBounds()) {
+                continue;
+            }
+
+            if (tile.getImage() == null ||
+                tile.getWidth() <= 0 ||
+                tile.getHeight() <= 0) {
+                continue;
+            }
+
+            int x = translateToScreenX(tile.getMinX() + shiftX);
+            int y = translateToScreenY(tile.getMinY() + shiftY);
+
+            int width = scaleLogicalX(tile.getWidth());
+            int height = scaleLogicalY(tile.getHeight());
+
+            g.drawImage(
+                tile.getImage(),
+                x,
+                y,
+                width,
+                height,
+                null
+            );
+        }
+    }
+}			
 
 		private Tile getBackgroundTile(Background background, int col, int row) {
 			try {
