@@ -614,15 +614,30 @@ public class AnimationFrame extends JFrame {
 			double logicalLeft = (logicalCenterX  - (screenOffsetX / scale) - background.getShiftX());
 			double logicalTop =  (logicalCenterY - (screenOffsetY / scale) - background.getShiftY()) ;
 
-			int row = background.getRow((int)(logicalTop - background.getShiftY() ));
-			int col = background.getCol((int)(logicalLeft - background.getShiftX()  ));
-			Tile tile = background.getTile(col, row);
+			Tile firstTile = getBackgroundTile(background, 0, 0);
+			if (firstTile == null) {
+				g.setColor(Color.GRAY);
+				g.fillRect(0, 0, screenWidth, screenHeight);
+				return;
+			}
+			int row = firstTile.getHeight() > 0
+					? (int) Math.floor((logicalTop - background.getShiftY() - firstTile.getMinY()) / firstTile.getHeight())
+					: 0;
+			int col = firstTile.getWidth() > 0
+					? (int) Math.floor((logicalLeft - firstTile.getMinX()) / firstTile.getWidth())
+					: 0;
+			Tile tile = getBackgroundTile(background, col, row);
 
 			boolean rowDrawn = false;
 			boolean screenDrawn = false;
 			while (screenDrawn == false) {
 				while (rowDrawn == false) {
-					tile = background.getTile(col, row);
+					tile = getBackgroundTile(background, col, row);
+					if (tile == null) {
+						g.setColor(Color.GRAY);
+						g.fillRect(0, 0, screenWidth, screenHeight);
+						return;
+					}
 					if (tile.getWidth() <= 0 || tile.getHeight() <= 0) {
 						//no increase in width; will cause an infinite loop, so consider this screen to be done
 						g.setColor(Color.GRAY);
@@ -631,9 +646,8 @@ public class AnimationFrame extends JFrame {
 						screenDrawn = true;						
 					}
 					else {
-						Tile nextTile = background.getTile(col+1, row+1);
-						int width = translateToScreenX(nextTile.getMinX()) - translateToScreenX(tile.getMinX());
-						int height = translateToScreenY(nextTile.getMinY()) - translateToScreenY(tile.getMinY());
+						int width = translateToScreenX(tile.getMinX() + tile.getWidth()) - translateToScreenX(tile.getMinX());
+						int height = translateToScreenY(tile.getMinY() + tile.getHeight()) - translateToScreenY(tile.getMinY());
 						g.drawImage(tile.getImage(), translateToScreenX(tile.getMinX() + background.getShiftX()), translateToScreenY(tile.getMinY() + background.getShiftY()), width, height, null);
 					}					
 					//does the RHE of this tile extend past the RHE of the visible area?
@@ -649,12 +663,24 @@ public class AnimationFrame extends JFrame {
 					screenDrawn = true;
 				}
 				else {
-					col = background.getCol(logicalLeft);
+					col = firstTile.getWidth() > 0
+							? (int) Math.floor((logicalLeft - firstTile.getMinX()) / firstTile.getWidth())
+							: 0;
 					row++;
 					rowDrawn = false;
 				}
 			}
 		}				
+
+		private Tile getBackgroundTile(Background background, int col, int row) {
+			try {
+				java.lang.reflect.Method method = background.getClass().getMethod("getTile", int.class, int.class);
+				return (Tile) method.invoke(background, col, row);
+			}
+			catch (ReflectiveOperationException | ClassCastException e) {
+				return null;
+			}
+		}
 	}
 
 	protected int translateToScreenX(double logicalX) {

@@ -29,7 +29,7 @@ public class MMBSprite implements DisplayableSprite {
 
 		if (image == null) {
 			try {
-				image = ImageIO.read(new File("res/mmb-sprite.png"));
+				image = ImageIO.read(new File("res/mmb/mmb-sprite.png"));
 			} catch (IOException e) {
 				System.out.println(e.toString());
 			}

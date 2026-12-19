@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public interface Universe {
+public interface Universe<Background> {
 
 	//STATIC VARIABLES
 	
