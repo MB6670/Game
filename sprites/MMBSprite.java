@@ -6,48 +6,46 @@ import javax.imageio.ImageIO;
 
 public class MMBSprite implements DisplayableSprite {
 
-	private static Image image;	
+	private static Image image;
 	private double centerX = 0;
 	private double centerY = 0;
 	private double width = 75;
 	private double height = 75;
-	private boolean dispose = false;	
+	private boolean dispose = false;
 
 	private final double VELOCITY = 200;
 
 	public MMBSprite(double centerX, double centerY, double height, double width) {
 		this(centerX, centerY);
-		
+
 		this.height = height;
 		this.width = width;
 	}
 
-	
 	public MMBSprite(double centerX, double centerY) {
 
 		this.centerX = centerX;
 		this.centerY = centerY;
-		
+
 		if (image == null) {
 			try {
 				image = ImageIO.read(new File("res/mmb-sprite.png"));
-			}
-			catch (IOException e) {
+			} catch (IOException e) {
 				System.out.println(e.toString());
-			}		
-		}		
+			}
+		}
 	}
 
 	public Image getImage() {
 		return image;
 	}
-	
-	//DISPLAYABLE
-	
+
+	// DISPLAYABLE
+
 	public boolean getVisible() {
 		return true;
 	}
-	
+
 	public double getMinX() {
 		return centerX - (width / 2);
 	}
@@ -79,26 +77,25 @@ public class MMBSprite implements DisplayableSprite {
 	public double getCenterY() {
 		return centerY;
 	};
-	
-	
+
 	public boolean getDispose() {
 		return dispose;
 	}
 
 	public void update(Universe universe, long actual_delta_time) {
-		
+
 		double velocityX = 0;
 		double velocityY = 0;
-		
+
 		KeyboardInput keyboard = KeyboardInput.getKeyboard();
 
-		//LEFT	
+		// LEFT
 		if (keyboard.keyDown(37)) {
 			velocityX = -VELOCITY;
 		}
-		//UP
+		// UP
 		if (keyboard.keyDown(38)) {
-			velocityY = -VELOCITY;			
+			velocityY = -VELOCITY;
 		}
 		// RIGHT
 		if (keyboard.keyDown(39)) {
@@ -106,17 +103,16 @@ public class MMBSprite implements DisplayableSprite {
 		}
 		// DOWN
 		if (keyboard.keyDown(40)) {
-			velocityY += VELOCITY;			
+			velocityY += VELOCITY;
 		}
 
 		double deltaX = actual_delta_time * 0.001 * velocityX;
-        this.centerX += deltaX;
-		
+		this.centerX += deltaX;
+
 		double deltaY = actual_delta_time * 0.001 * velocityY;
-    	this.centerY += deltaY;
+		this.centerY += deltaY;
 
 	}
-
 
 	@Override
 	public void setDispose(boolean dispose) {
