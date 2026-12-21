@@ -1,17 +1,18 @@
+
 public class MappedBackgroundAnimation implements Animation {
 
-	private Universe current = new MappedBackgroundUniverse();
+	private Universe current = new ShellUniverse();
 	private boolean universeSwitched = false;
 	private boolean animationComplete = false;
-	
+
 	public Universe switchUniverse(Object event) {
 
-		universeSwitched = true;
-		//there is only the initial universe; when a switch is called for, set current to null;
-		animationComplete = true;
-		
-		return current;
+		if (current instanceof ShellUniverse) {
+			current = new MappedBackgroundUniverse();
+			universeSwitched = true;
+		}
 
+		return current;
 	}
 
 	public Universe getCurrentUniverse() {
@@ -20,24 +21,26 @@ public class MappedBackgroundAnimation implements Animation {
 
 	@Override
 	public boolean getUniverseSwitched() {
-		return false;
+		return universeSwitched;
 	}
 
 	@Override
-	public void acknowledgeUniverseSwitched() {		
+	public void acknowledgeUniverseSwitched() {
+		universeSwitched = false;
 	}
 
 	@Override
 	public boolean isComplete() {
-		return false;
+		return animationComplete;
 	}
 
 	@Override
 	public void setComplete(boolean complete) {
+		animationComplete = complete;
 	}
 
 	@Override
 	public void update(AnimationFrame frame, long actual_delta_time) {
+		current.update(this, actual_delta_time);
 	}
-
 }

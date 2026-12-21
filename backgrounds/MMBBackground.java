@@ -19,28 +19,29 @@ public class MMBBackground implements Background {
 	private int maxCols = 0;
 	private int maxRows = 0;
 
-	private int map[][] = null;
+	private int map1[][] = null;
+	private Image map2 = null;
 
 	public MMBBackground() {
     	
-		int[][] level1 = CSVReader.importFromCSV("res/mmb/MappedBackground.csv");
+		int[][] level1 = CSVReader.importFromCSV("res/mmb/mappedBackground.csv");
 		if (level1 != null) {
 			/* Have a look at the referenced CSV file. By itself it is difficult to read, but
 			 * there is also an Excel file (i.e. a spreadsheet) in the same subfolder. A spreadsheet
-			 * is a natural way to design a complex map. From Excel (or Sheets) you can export
+			 * is a natural way to design a complex map1. From Excel (or Sheets) you can export
 			 * (or save-as) a spreadsheet as a CSV file. Note the colour coding and the modified
-			 * column widths to make the map easy to read and edit. 
+			 * column widths to make the map1 easy to read and edit. 
 			 */
-			map = level1;
+			map1 = level1;
 		}
 		else {
-	    	/* If somehow the method fails, the map is instead hard-coded. 
+	    	/* If somehow the method fails, the map1 is instead hard-coded. 
 			 * This is included here only to demonstrate that it is possible, and that in many cases
-			 * it makes more sense to keep your map 'contained' within the class than implements it.
-			 * However, as the # of rows and columns get large, the map becomes difficult 
+			 * it makes more sense to keep your map1 'contained' within the class than implements it.
+			 * However, as the # of rows and columns get large, the map1 becomes difficult 
 			 * to read and edit 
 	    	 */			
-			map = new int[][] {
+			map1 = new int[][] {
 				{1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1},
 				{1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,3,3,3,3,3,2,2},
 				{1,0,0,0,0,0,1,0,1,0,0,1,0,1,0,1,3,3,3,3,3,2,2},
@@ -67,35 +68,51 @@ public class MMBBackground implements Background {
 				{1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2}
 			};
 		}
-
-    	try {
-    		this.fire = ImageIO.read(new File("res/mmb/fire_tile.jpg"));
-    		this.wall = ImageIO.read(new File("res/mmb/wall_tile.jpg"));
-    		this.ice = ImageIO.read(new File("res/mmb/ice_tile.jpg"));
-    		this.path = ImageIO.read(new File("res/mmb/ground_tile.jpg"));    		
-    		this.snow = ImageIO.read(new File("res/mmb/snow.jpg"));    		
-    	}
-    	catch (IOException e) {
-    		System.out.println(e.toString());
-    	}
-    		maxRows = map.length - 1;
-    		maxCols = map[0].length - 1;
+		try {
+			Image level2 = ImageIO.read(new File("res/mmb/front_of_bank.png"));
+			if (level2 != null) {
+				/* Have a look at the referenced CSV file. By itself it is difficult to read, but
+				 * there is also an Excel file (i.e. a spreadsheet) in the same subfolder. A spreadsheet
+				 * is a natural way to design a complex map1. From Excel (or Sheets) you can export
+				 * (or save-as) a spreadsheet as a CSV file. Note the colour coding and the modified
+				 * column widths to make the map1 easy to read and edit.
+				 */
+				map2 = level2;
+			}
 		}
+		catch (IOException e) {
+			System.out.println(e.toString());
+		}
+
+		try {
+			this.fire = ImageIO.read(new File("res/mmb/fire_tile.jpg"));
+			this.wall = ImageIO.read(new File("res/mmb/wall_tile.jpg"));
+			this.ice = ImageIO.read(new File("res/mmb/ice_tile.jpg"));
+			this.path = ImageIO.read(new File("res/mmb/ground_tile.jpg"));
+			this.snow = ImageIO.read(new File("res/mmb/snow.jpg"));
+		}
+		catch (IOException e) {
+			System.out.println(e.toString());
+		}
+
+		maxRows = map1.length - 1;
+		maxCols = map1[0].length - 1;
+	}
 
 	public Tile getTile(int col, int row) {
 		Image image = null;
 
 		if (row < 0 || row > maxRows || col < 0 || col > maxCols) {
 			image = null;
-		} else if (map[row][col] == 0) {
+		} else if (map1[row][col] == 0) {
 			image = path;
-		} else if (map[row][col] == 1) {
+		} else if (map1[row][col] == 1) {
 			image = ice;
-		} else if (map[row][col] == 2) {
+		} else if (map1[row][col] == 2) {
 			image = fire;
-		} else if (map[row][col] == 3) {
+		} else if (map1[row][col] == 3) {
 			image = snow;
-		} else if (map[row][col] == 4) {
+		} else if (map1[row][col] == 4) {
 			image = wall;
 		} else {
 			image = null;
@@ -160,9 +177,9 @@ public class MMBBackground implements Background {
 
 	public ArrayList<DisplayableSprite> getBarriers() {
 		ArrayList<DisplayableSprite> barriers = new ArrayList<DisplayableSprite>();
-		for (int col = 0; col < map[0].length; col++) {
-			for (int row = 0; row < map.length; row++) {
-				if (map[row][col] == 1) {
+		for (int col = 0; col < map1[0].length; col++) {
+			for (int row = 0; row < map1.length; row++) {
+				if (map1[row][col] == 1) {
 					barriers.add(new BarrierSprite(col * TILE_WIDTH, row * TILE_HEIGHT, (col + 1) * TILE_WIDTH,
 							(row + 1) * TILE_HEIGHT, false));
 				}
@@ -177,7 +194,7 @@ public class MMBBackground implements Background {
 	}
 
 	public double getMaxX() {
-		return (map[0].length + 1) * TILE_WIDTH;
+		return (map1[0].length + 1) * TILE_WIDTH;
 	}
 
 	public double getMinY() {
@@ -185,7 +202,7 @@ public class MMBBackground implements Background {
 	}
 
 	public double getMaxY() {
-		return (map.length + 1) * TILE_HEIGHT;
+		return (map1.length + 1) * TILE_HEIGHT;
 	}
 
 }
