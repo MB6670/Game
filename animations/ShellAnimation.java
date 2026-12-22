@@ -1,44 +1,41 @@
-
 public class ShellAnimation implements Animation {
 
-	private Universe current = new MappedBackgroundUniverse();
-	private boolean universeSwitched = false;
-	private boolean animationComplete = false;
-	
-	public Universe getCurrentUniverse() {
-		return current;
-	}
-	
-	@Override
-	public boolean getUniverseSwitched() {
-		return universeSwitched;
-	}
+    private Universe current = new ShellUniverse();
+    private boolean universeSwitched = false;
+    private boolean animationComplete = false;
 
-	@Override
-	public void acknowledgeUniverseSwitched() {
-		this.universeSwitched = false;		
-	}
+    public Universe getCurrentUniverse() {
+        return current;
+    }
 
-	@Override
-	public boolean isComplete() {
-		return animationComplete;
-	}
+    public boolean getUniverseSwitched() {
+        return universeSwitched;
+    }
 
-	@Override
-	public void setComplete(boolean complete) {
-		this.animationComplete = true;		
-	}
+    public void acknowledgeUniverseSwitched() {
+        universeSwitched = false;
+    }
 
-	@Override
-	public void update(AnimationFrame frame, long actual_delta_time) {		
-		if ( KeyboardInput.getKeyboard().keyDownOnce(27)) {
-			animationComplete = true;
-		}				
-	}
+    public boolean isComplete() {
+        return animationComplete;
+    }
 
-	public Universe switchUniverse(Object event) {
-		animationComplete = true;
-		return current;
-	}
-	
+    public void setComplete(boolean complete) {
+        animationComplete = complete;
+    }
+
+    public void update(AnimationFrame frame, long actual_delta_time) {
+        if (KeyboardInput.getKeyboard().keyDownOnce(27)) {
+            animationComplete = true;
+        }
+    }
+
+    public Universe switchUniverse(Object event) {
+        if (event.toString().equals(MappedBackgroundUniverse.class.toString())) {
+            current = new MappedBackgroundUniverse();
+            universeSwitched = true;
+        }
+
+        return current;
+    }
 }
