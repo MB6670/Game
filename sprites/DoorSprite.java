@@ -11,7 +11,7 @@ public class DoorSprite implements DisplayableSprite {
     private double width;
     private double height;
 
-    private Image image;
+    private static Image image;
 
     public DoorSprite(double centerX, double centerY, double width, double height) {
         

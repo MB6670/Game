@@ -20,7 +20,6 @@ public class MMBBackground implements Background {
 	private int maxRows = 0;
 
 	private int map1[][] = null;
-	private Image map2 = null;
 
 	public MMBBackground() {
     	
@@ -67,21 +66,6 @@ public class MMBBackground implements Background {
 				{1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,2},
 				{1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2}
 			};
-		}
-		try {
-			Image level2 = ImageIO.read(new File("res/mmb/front_of_bank.png"));
-			if (level2 != null) {
-				/* Have a look at the referenced CSV file. By itself it is difficult to read, but
-				 * there is also an Excel file (i.e. a spreadsheet) in the same subfolder. A spreadsheet
-				 * is a natural way to design a complex map1. From Excel (or Sheets) you can export
-				 * (or save-as) a spreadsheet as a CSV file. Note the colour coding and the modified
-				 * column widths to make the map1 easy to read and edit.
-				 */
-				map2 = level2;
-			}
-		}
-		catch (IOException e) {
-			System.out.println(e.toString());
 		}
 
 		try {

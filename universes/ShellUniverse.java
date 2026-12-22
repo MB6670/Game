@@ -3,24 +3,37 @@ import java.util.ArrayList;
 public class ShellUniverse implements Universe {
 
 	private boolean complete = false;
-	private DisplayableSprite player1 = null;
-	private ArrayList<DisplayableSprite> sprites = new ArrayList<DisplayableSprite>();
+
 	private ArrayList<Background> backgrounds = new ArrayList<Background>();
+	private BankBackground background = null;
+
+	private DisplayableSprite player1 = null;
+	private DoorSprite door = null;
+
+	private ArrayList<DisplayableSprite> sprites = new ArrayList<DisplayableSprite>();
 	private ArrayList<DisplayableSprite> disposalList = new ArrayList<DisplayableSprite>();
-	private DoorSprite door;
+
 	private boolean inDoor = false;
+
+	private double centerX;
+	private double centerY;
+
+	private static final double SMOOTHING_FACTOR = 0.03;
 
 	public ShellUniverse() {
 
-		this.setXCenter(0);
-		this.setYCenter(0);
+		background = new BankBackground();
 
-		player1 = new MMBSprite(0, 0);
+		backgrounds.add(background);
+
+		player1 = new MMBSprite(
+				BankBackground.TILE_HEIGHT * 2,
+				BankBackground.TILE_WIDTH * 2);
+
 		door = new DoorSprite(300, 200, 50, 50);
 
 		sprites.add(player1);
 		sprites.add(door);
-
 	}
 
 	public double getScale() {
@@ -28,17 +41,19 @@ public class ShellUniverse implements Universe {
 	}
 
 	public double getXCenter() {
-		return 0;
+		return centerX;
 	}
 
 	public double getYCenter() {
-		return 0;
+		return centerY;
 	}
 
 	public void setXCenter(double xCenter) {
+		this.centerX = xCenter;
 	}
 
 	public void setYCenter(double yCenter) {
+		this.centerY = yCenter;
 	}
 
 	public boolean isComplete() {
@@ -77,30 +92,30 @@ public class ShellUniverse implements Universe {
 			inDoor = false;
 		}
 
-		disposeSprites();
+		centerX += (player1.getCenterX() - centerX) * SMOOTHING_FACTOR;
+		centerY += (player1.getCenterY() - centerY) * SMOOTHING_FACTOR;
 
+		disposeSprites();
 	}
 
 	protected void disposeSprites() {
 
 		for (int i = 0; i < sprites.size(); i++) {
 			DisplayableSprite sprite = sprites.get(i);
-			if (sprite.getDispose() == true) {
+
+			if (sprite.getDispose()) {
 				disposalList.add(sprite);
 			}
 		}
 
 		for (int i = 0; i < disposalList.size(); i++) {
-			DisplayableSprite sprite = disposalList.get(i);
-			sprites.remove(sprite);
+			sprites.remove(disposalList.get(i));
 		}
 
-		if (disposalList.size() > 0) {
-			disposalList.clear();
-		}
+		disposalList.clear();
 	}
 
 	public String toString() {
-		return "Level 1";
+		return "Bank Universe";
 	}
 }

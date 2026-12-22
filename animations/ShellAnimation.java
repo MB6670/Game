@@ -8,6 +8,16 @@ public class ShellAnimation implements Animation {
         return current;
     }
 
+    public Universe switchUniverse(Object event) {
+
+        if (event.equals(MappedBackgroundUniverse.class.toString())) {
+            current = new MappedBackgroundUniverse();
+            universeSwitched = true;
+        }
+
+        return current;
+    }
+
     public boolean getUniverseSwitched() {
         return universeSwitched;
     }
@@ -25,17 +35,5 @@ public class ShellAnimation implements Animation {
     }
 
     public void update(AnimationFrame frame, long actual_delta_time) {
-        if (KeyboardInput.getKeyboard().keyDownOnce(27)) {
-            animationComplete = true;
-        }
-    }
-
-    public Universe switchUniverse(Object event) {
-        if (event.toString().equals(MappedBackgroundUniverse.class.toString())) {
-            current = new MappedBackgroundUniverse();
-            universeSwitched = true;
-        }
-
-        return current;
     }
 }
