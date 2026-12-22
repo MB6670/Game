@@ -26,11 +26,9 @@ public class ShellUniverse implements Universe {
 
 		backgrounds.add(background);
 
-		player1 = new MMBSprite(
-				BankBackground.TILE_HEIGHT * 2,
-				BankBackground.TILE_WIDTH * 2);
+		player1 = new MMBSprite(50, 500);
 
-		door = new DoorSprite(300, 200, 50, 50);
+		door = new DoorSprite(479, 624, 61, 104);
 
 		sprites.add(player1);
 		sprites.add(door);
@@ -116,6 +114,6 @@ public class ShellUniverse implements Universe {
 	}
 
 	public String toString() {
-		return "Bank Universe";
+		return "Outside of Bank";
 	}
 }

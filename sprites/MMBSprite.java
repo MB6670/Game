@@ -139,6 +139,7 @@ public class MMBSprite implements DisplayableSprite, MovableSprite {
 
         universe.setXCenter(this.centerX);
         universe.setYCenter(this.centerY);
+
     }
 
     private void checkCollisionWithCoin(ArrayList<DisplayableSprite> sprites, double deltaX, double deltaY) {

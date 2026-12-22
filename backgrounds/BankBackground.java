@@ -1,21 +1,24 @@
+
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import java.awt.Image;
 
 public class BankBackground implements Background {
-
-	public static int TILE_HEIGHT = 50;
-    public static int TILE_WIDTH = 50;
-    private Image map2;
+    protected static int TILE_WIDTH = 50;
+	protected static int TILE_HEIGHT = 50;
+	
+    private static Image map2;
 
 	public BankBackground() {
-		try {
+		if (map2 == null) {
+        try {
 			map2 = ImageIO.read(new File("res/mmb/front_of_bank.png"));
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
 	}
+}
 
 	public Image getImage() {
 		return map2;

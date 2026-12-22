@@ -188,5 +188,4 @@ public class MMBBackground implements Background {
 	public double getMaxY() {
 		return (map1.length + 1) * TILE_HEIGHT;
 	}
-
 }

@@ -165,4 +165,7 @@ public class MappedBackgroundUniverse implements Universe {
 			}
 		}
 	}
+	public String toString() {
+		return "Inside of Bank";
+	}
 }

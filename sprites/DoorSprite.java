@@ -6,8 +6,8 @@ import javax.imageio.ImageIO;
 
 public class DoorSprite implements DisplayableSprite {
 
-    private double centerX;
-    private double centerY;
+    private double centerX = 0;
+    private double centerY = 0;
     private double width;
     private double height;
 
@@ -17,10 +17,12 @@ public class DoorSprite implements DisplayableSprite {
         
         this.centerX = centerX;
         this.centerY = centerY;
+        this.width = width;
+        this.height = height;
 
         if (image == null) {
             try {
-                image = ImageIO.read(new File("res/mmb/door_sprite.png"));
+                image = ImageIO.read(new File("res/mmb/door_sprite.jpeg"));
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -32,7 +34,7 @@ public class DoorSprite implements DisplayableSprite {
     }
 
     public boolean getVisible() {
-        return false;
+        return true;
     }
 
     public double getMinX() {
@@ -51,6 +53,14 @@ public class DoorSprite implements DisplayableSprite {
         return centerY + height / 2;
     }
 
+    public void setCenterX(double centerX) {
+        this.centerX = centerX;
+    }
+
+    public void setCenterY(double centerY) {
+        this.centerY = centerY;
+    }
+    
     public double getCenterX() {
         return centerX;
     }

@@ -25,9 +25,10 @@ import java.awt.event.MouseMotionAdapter;
 public class AnimationFrame extends JFrame {
 
 	protected final int FRAMES_PER_SECOND = 60;
-	protected final long REFRESH_TIME = 1000 / FRAMES_PER_SECOND;	//MILLISECONDS
+	protected final long REFRESH_TIME = 1000 / FRAMES_PER_SECOND; // MILLISECONDS
 
-	// An exception to the rule above... these variables are static so that they can be referenced by the logic layer, which may
+	// An exception to the rule above... these variables are static so that they can
+	// be referenced by the logic layer, which may
 	// want to place sprites relative to the screen boundaries
 	protected static final int STANDARD_SCREEN_HEIGHT = 800;
 	protected static final int STANDARD_SCREEN_WIDTH = 1200;
@@ -35,9 +36,12 @@ public class AnimationFrame extends JFrame {
 	protected static int screenHeight = STANDARD_SCREEN_HEIGHT;
 	protected static int screenWidth = STANDARD_SCREEN_WIDTH;
 
-	//These variables control where the screen is centered in relation to the logical center of universe.
-	//Generally it makes sense to have these start at half screen width and height, so that the logical
-	//center is rendered in the center of the screen. Changing them will 'pan' the screen.
+	// These variables control where the screen is centered in relation to the
+	// logical center of universe.
+	// Generally it makes sense to have these start at half screen width and height,
+	// so that the logical
+	// center is rendered in the center of the screen. Changing them will 'pan' the
+	// screen.
 	protected int screenOffsetX = screenWidth / 2;
 	protected int screenOffsetY = screenHeight / 2;
 
@@ -45,27 +49,33 @@ public class AnimationFrame extends JFrame {
 	protected boolean showLogicalGrid = false;
 	protected boolean displayTiming = false;
 
-	//scale at which to render the universe. When 1, each logical unit represents 1 pixel in both x and y dimension
+	// scale at which to render the universe. When 1, each logical unit represents 1
+	// pixel in both x and y dimension
 	protected double scale = 1;
-	//used to keep record of the scale if the frame is resized
+	// used to keep record of the scale if the frame is resized
 	protected double previousScale = scale;
-	//point in universe on which the screen will center
-	protected double logicalCenterX = 0;		
+	// point in universe on which the screen will center
+	protected double logicalCenterX = 0;
 	protected double logicalCenterY = 0;
 
-	//basic controls on interface... these are protected so that subclasses can access
+	// basic controls on interface... these are protected so that subclasses can
+	// access
 	protected JPanel panel = null;
 	protected JButton btnPauseRun;
 	protected JLabel lblTop;
 	protected JLabel lblBottom;
-	
-	/* 
-	 * These three variables provide information on the state of the animation and the frame.
-	 * -stopApplication can be used to signal exactly this. This may be used to trigger other threads
+
+	/*
+	 * These three variables provide information on the state of the animation and
+	 * the frame.
+	 * -stopApplication can be used to signal exactly this. This may be used to
+	 * trigger other threads
 	 * (e.g. the Main class) to close all other resources.
-	 * -stopAnimation is intended to signal the end of an animation, but may still allow other elements
+	 * -stopAnimation is intended to signal the end of an animation, but may still
+	 * allow other elements
 	 * to continue running (e.g. a high score frame, a play again frame, etc).
-	 * -windowClosed indicates that the window has been closed by used action, which may trigger
+	 * -windowClosed indicates that the window has been closed by used action, which
+	 * may trigger
 	 * the end of application or end of animation
 	 */
 
@@ -81,7 +91,8 @@ public class AnimationFrame extends JFrame {
 	protected KeyboardInput keyboard = KeyboardInput.getKeyboard();
 	protected Universe universe = null;
 
-	//local (and direct references to various objects in universe ... should reduce lag by avoiding dynamic lookup
+	// local (and direct references to various objects in universe ... should reduce
+	// lag by avoiding dynamic lookup
 	protected Animation animation = null;
 	protected ArrayList<DisplayableSprite> sprites = null;
 	protected ArrayList<Background> backgrounds = null;
@@ -89,15 +100,16 @@ public class AnimationFrame extends JFrame {
 
 	protected final Color DARK_GRAY = Color.DARK_GRAY;
 	protected final Color LIGHT_GRAY = Color.LIGHT_GRAY;
- 	protected final Color DARK_YELLOW = new Color(128, 128, 0);
- 	protected final Color YELLOW = Color.YELLOW;
-	
+	protected final Color DARK_YELLOW = new Color(128, 128, 0);
+	protected final Color YELLOW = Color.YELLOW;
+
 	/*
-	 * Much of the following constructor uses a library called Swing to create various graphical controls. You do not need
-	 * to modify this code to create an animation, but certainly many custom controls could be added.
+	 * Much of the following constructor uses a library called Swing to create
+	 * various graphical controls. You do not need
+	 * to modify this code to create an animation, but certainly many custom
+	 * controls could be added.
 	 */
-	public AnimationFrame(Animation animation)
-	{
+	public AnimationFrame(Animation animation) {
 		super("");
 		this.setVisible(false);
 
@@ -105,16 +117,18 @@ public class AnimationFrame extends JFrame {
 			public void componentResized(ComponentEvent e) {
 				frameResized();
 			}
-		});		
+		});
 		getContentPane().addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				thisContentPane_mousePressed(e);
 			}
+
 			@Override
 			public void mouseReleased(MouseEvent e) {
 				thisContentPane_mouseReleased(e);
 			}
+
 			@Override
 			public void mouseExited(MouseEvent e) {
 				contentPane_mouseExited(e);
@@ -126,12 +140,13 @@ public class AnimationFrame extends JFrame {
 		this.setSize(screenWidth + 20, screenHeight + 36);
 		this.setMinimumSize(new Dimension(screenWidth + 20 - 100, screenHeight + 36 - 100));
 
-		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);		
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		this.addWindowListener(new WindowAdapter() {
 			@Override
 			public void windowClosing(WindowEvent e) {
 				this_windowClosing(e);
 			}
+
 			public void windowClosed(WindowEvent e) {
 				this_windowClosed(e);
 			}
@@ -143,6 +158,7 @@ public class AnimationFrame extends JFrame {
 			public void keyPressed(KeyEvent arg0) {
 				keyboard.keyPressed(arg0);
 			}
+
 			@Override
 			public void keyReleased(KeyEvent arg0) {
 				keyboard.keyReleased(arg0);
@@ -153,13 +169,12 @@ public class AnimationFrame extends JFrame {
 			public void mouseMoved(MouseEvent e) {
 				contentPane_mouseMoved(e);
 			}
+
 			@Override
 			public void mouseDragged(MouseEvent e) {
 				contentPane_mouseMoved(e);
 			}
 		});
-
-
 
 		Container cp = getContentPane();
 		cp.setBackground(Color.BLACK);
@@ -201,37 +216,36 @@ public class AnimationFrame extends JFrame {
 
 		repositionComponents();
 	}
-	
+
 	protected void repositionComponents() {
-		
+
 		/*
 		 * If the window can be resized, you may want to have this method to also
 		 * reposition your components relative to the new dimensions. This method is
-		 * called initially by the constructor and also by the frameResized event handler
+		 * called initially by the constructor and also by the frameResized event
+		 * handler
 		 */
-		
+
 		// careful that the components have been instantiated...
 		if (lblBottom != null) {
 			btnPauseRun.setBounds(screenWidth - 64, 20, 48, 32);
 			lblTop.setBounds(16, 22, screenWidth - 16, 30);
 			lblBottom.setBounds(16, screenHeight - 30 - 16, screenWidth - 16, 36);
 		}
-			
-		
+
 	}
 
-	/* 
-	 * The entry point into an Animation. The presentation (gui) and the logical layers should run on separate
-	 * threads. This allows the presentation layer to remain responsive to user input while the logical is updating
+	/*
+	 * The entry point into an Animation. The presentation (gui) and the logical
+	 * layers should run on separate
+	 * threads. This allows the presentation layer to remain responsive to user
+	 * input while the logical is updating
 	 * its state. The universe (a.k.a. logical) thread is created below.
-	 */	
-	public void start()
-	{
+	 */
+	public void start() {
 		System.out.println("start() start");
-		Thread thread = new Thread("animation loop")
-		{
-			public void run()
-			{
+		Thread thread = new Thread("animation loop") {
+			public void run() {
 				System.out.println("run() start");
 				animationLoop();
 				System.out.println("run() complete");
@@ -246,12 +260,15 @@ public class AnimationFrame extends JFrame {
 	}
 
 	/*
-	 * You can add code for displaying gui elements when the animation initializes using a JDialog or similar
+	 * You can add code for displaying gui elements when the animation initializes
+	 * using a JDialog or similar
 	 * 
-	 * Note that this method runs on a separate thread from the animation (i.e. the logic layer) and the
+	 * Note that this method runs on a separate thread from the animation (i.e. the
+	 * logic layer) and the
 	 * animation will start to run in parallel.
-
-	 * This may be useful is your animation takes some time to instantiate, and you want to display
+	 * 
+	 * This may be useful is your animation takes some time to instantiate, and you
+	 * want to display
 	 * a 'splash' screen while it does so.
 	 */
 	protected void animationInitialize() {
@@ -259,26 +276,30 @@ public class AnimationFrame extends JFrame {
 	}
 
 	/*
-	 * You can add code for displaying gui elements when the animation starts using a JDialog or similar
+	 * You can add code for displaying gui elements when the animation starts using
+	 * a JDialog or similar
 	 * 
-	 * Note that this method runs on the same thread as the animation (i.e. the logic layer) and the
+	 * Note that this method runs on the same thread as the animation (i.e. the
+	 * logic layer) and the
 	 * animation will therefore not start until this method is complete.
 	 * 
-	 * E.g. if you display a modal dialog here, the animation will not run until that dialogue is closed
+	 * E.g. if you display a modal dialog here, the animation will not run until
+	 * that dialogue is closed
 	 */
-	protected void animationStart() {		
+	protected void animationStart() {
 	}
 
 	/*
-	 * You can add code for displaying gui elements when there is a switch in universe (e.g. a next level dialogue)
+	 * You can add code for displaying gui elements when there is a switch in
+	 * universe (e.g. a next level dialogue)
 	 */
-
 
 	protected void universeSwitched() {
 	}
 
 	/*
-	 * You can add code for displaying gui elements when the animation is fully complete (e.g. display a high score screen)
+	 * You can add code for displaying gui elements when the animation is fully
+	 * complete (e.g. display a high score screen)
 	 */
 	protected void animationEnd() {
 
@@ -287,7 +308,8 @@ public class AnimationFrame extends JFrame {
 	private void setLocalObjectVariables() {
 		/*
 		 * the following code is added to improve performance...
-		 * by creating local object variables to the current universe / backgrounds / sprites, there is less redirection
+		 * by creating local object variables to the current universe / backgrounds /
+		 * sprites, there is less redirection
 		 * 
 		 */
 		universe = animation.getCurrentUniverse();
@@ -297,98 +319,114 @@ public class AnimationFrame extends JFrame {
 		this.previousScale = this.scale;
 	}
 
-
 	/*
-	 * You can overload this method to add additional rendering logic 
+	 * You can overload this method to add additional rendering logic
 	 */
 	protected void paintAnimationPanel(Graphics g) {
 
 	}
 
 	/*
-	 * The animationLoop runs on the logical thread, and is only active when the universe needs to be
-	 * updated. There are actually two loops here. The outer loop cycles through all universes as provided
-	 * by the animation. Whenever a universe is 'complete', the animation is asked for the next universe;
+	 * The animationLoop runs on the logical thread, and is only active when the
+	 * universe needs to be
+	 * updated. There are actually two loops here. The outer loop cycles through all
+	 * universes as provided
+	 * by the animation. Whenever a universe is 'complete', the animation is asked
+	 * for the next universe;
 	 * if there is none, then the loop exits and this method terminates
 	 * 
-	 * The inner loop attempts to update the universe regularly, whenever enough milliseconds have
-	 * elapsed to move to the next 'frame' (i.e. the refresh rate). Once the universe has updated itself,
-	 * the code then moves to a rendering phase where the universe is rendered to the gui and the
-	 * controls updated. These two steps may take several milliseconds, but hopefully no more than the refresh rate.
-	 * When the refresh has finished, the loop (and thus the thread) goes to sleep until the next
-	 * refresh time. 
+	 * The inner loop attempts to update the universe regularly, whenever enough
+	 * milliseconds have
+	 * elapsed to move to the next 'frame' (i.e. the refresh rate). Once the
+	 * universe has updated itself,
+	 * the code then moves to a rendering phase where the universe is rendered to
+	 * the gui and the
+	 * controls updated. These two steps may take several milliseconds, but
+	 * hopefully no more than the refresh rate.
+	 * When the refresh has finished, the loop (and thus the thread) goes to sleep
+	 * until the next
+	 * refresh time.
 	 */
 	private void animationLoop() {
 
 		System.out.println("animationLoop() start");
 
-		lastRefreshTime = System.currentTimeMillis();		
+		lastRefreshTime = System.currentTimeMillis();
 		setLocalObjectVariables();
 
 		animationStart();
 
-		//it may be that the animation is stopped before it even started... in this case, do not ever make the frame visible
+		// it may be that the animation is stopped before it even started... in this
+		// case, do not ever make the frame visible
 		if (stopAnimation == false) {
 			this.setVisible(true);
 		}
 
-		/* 
-		 * outer game loop, which will run until stop is signaled or the animation is complete
+		/*
+		 * outer game loop, which will run until stop is signaled or the animation is
+		 * complete
 		 */
 		while (stopAnimation == false && animation.isComplete() == false) {
 
-			//before the next universe is animated, allow other actions to take place
+			// before the next universe is animated, allow other actions to take place
 			universeSwitched();
 			// the gui needs to acknowledge that the universe switch was detected
 			// so that the gui can reset the switched flag
-			animation.acknowledgeUniverseSwitched();			
+			animation.acknowledgeUniverseSwitched();
 			setLocalObjectVariables();
-			//(re)set the keyboard to current state
+			// (re)set the keyboard to current state
 			keyboard.reset();
 			keyboard.poll();
 
-			// inner game loop which will animate the current universe until stop is signaled or until the universe is complete / switched
-			while (stopAnimation == false && animation.isComplete() == false && universe.isComplete() == false && animation.getUniverseSwitched() == false) {
+			// inner game loop which will animate the current universe until stop is
+			// signaled or until the universe is complete / switched
+			while (stopAnimation == false && animation.isComplete() == false && universe.isComplete() == false
+					&& animation.getUniverseSwitched() == false) {
 
-				if (displayTiming == true) System.out.println(String.format("animation loop: %10s @ %6d", "sleep", System.currentTimeMillis() % 1000000));
+				if (displayTiming == true)
+					System.out.println(
+							String.format("animation loop: %10s @ %6d", "sleep", System.currentTimeMillis() % 1000000));
 
-				//adapted from http://www.java-gaming.org/index.php?topic=24220.0
+				// adapted from http://www.java-gaming.org/index.php?topic=24220.0
 				long target_wake_time = System.currentTimeMillis() + REFRESH_TIME;
-				//sleep until the next refresh time
-				while (System.currentTimeMillis() < target_wake_time)
-				{
-					//allow other threads (i.e. the Swing thread) to do its work
+				// sleep until the next refresh time
+				while (System.currentTimeMillis() < target_wake_time) {
+					// allow other threads (i.e. the Swing thread) to do its work
 					Thread.yield();
 
 					try {
 						Thread.sleep(1);
+					} catch (Exception e) {
 					}
-					catch(Exception e) {    					
-					} 
 
 				}
 
-				if (displayTiming == true) System.out.println(String.format("animation loop: %10s @ %6d  (+%4d ms)", "wake", System.currentTimeMillis() % 1000000, System.currentTimeMillis() - lastRefreshTime));
+				if (displayTiming == true)
+					System.out.println(String.format("animation loop: %10s @ %6d  (+%4d ms)", "wake",
+							System.currentTimeMillis() % 1000000, System.currentTimeMillis() - lastRefreshTime));
 
-				//track time that has elapsed since the last update, and note the refresh time
+				// track time that has elapsed since the last update, and note the refresh time
 				deltaTime = (isPaused ? 0 : System.currentTimeMillis() - lastRefreshTime);
 				lastRefreshTime = System.currentTimeMillis();
 				total_elapsed_time += deltaTime;
 
-				//read input
+				// read input
 				keyboard.poll();
 				handleKeyboardInput();
 
-				//update logical
+				// update logical
 				animation.update(this, deltaTime);
 				universe.update(animation, deltaTime);
 
-				if (displayTiming == true) System.out.println(String.format("animation loop: %10s @ %6d  (+%4d ms)", "logic", System.currentTimeMillis() % 1000000, System.currentTimeMillis() - lastRefreshTime));
+				if (displayTiming == true)
+					System.out.println(String.format("animation loop: %10s @ %6d  (+%4d ms)", "logic",
+							System.currentTimeMillis() % 1000000, System.currentTimeMillis() - lastRefreshTime));
 
-				//update interface
+				// update interface
 				updateControls();
 
-				//create local copies of values from the universe. this seems to improve performance substantially
+				// create local copies of values from the universe. this seems to improve
+				// performance substantially
 				this.logicalCenterX = universe.getXCenter();
 				this.logicalCenterY = universe.getYCenter();
 
@@ -404,11 +442,12 @@ public class AnimationFrame extends JFrame {
 		AudioPlayer.setStopAll(true);
 		this.setVisible(false);
 		animation.setComplete(true);
-		
 
-		//there seems to be an issue whereby if the frame (window) is closed by the user,
-		//it caused the dispose() method to hang. thus, only call if the loop terminated
-		//for other reasons
+		// there seems to be an issue whereby if the frame (window) is closed by the
+		// user,
+		// it caused the dispose() method to hang. thus, only call if the loop
+		// terminated
+		// for other reasons
 		if (windowClosed == false) {
 			dispose();
 		}
@@ -419,7 +458,8 @@ public class AnimationFrame extends JFrame {
 
 	protected void updateControls() {
 
-		this.lblTop.setText(String.format("Time: %9.3f;  offsetX: %5d; offsetY: %5d;  scale: %3.3f", total_elapsed_time / 1000.0, screenOffsetX, screenOffsetY, scale));
+		this.lblTop.setText(String.format("Time: %9.3f;  offsetX: %5d; offsetY: %5d;  scale: %3.3f",
+				total_elapsed_time / 1000.0, screenOffsetX, screenOffsetY, scale));
 		if (universe != null) {
 			this.lblBottom.setText(universe.toString());
 		}
@@ -430,8 +470,7 @@ public class AnimationFrame extends JFrame {
 		if (isPaused) {
 			isPaused = false;
 			this.btnPauseRun.setText("||");
-		}
-		else {
+		} else {
 			isPaused = true;
 			this.btnPauseRun.setText(">");
 		}
@@ -477,26 +516,31 @@ public class AnimationFrame extends JFrame {
 	}
 
 	/*
-	 * This method will run whenever the universe needs to be rendered. The animation loop calls it
+	 * This method will run whenever the universe needs to be rendered. The
+	 * animation loop calls it
 	 * by invoking the repaint() method.
 	 * 
-	 * The work is reasonably simple. First, all backgrounds are rendered from "furthest" to "closest"
-	 * Then, all sprites are rendered in order. Observe that the logical coordinates are continuously
-	 * being translated to screen coordinates. Thus, how the universe is rendered is determined by
-	 * the gui, but what is being rendered is determined by the universe. In other words, a sprite may
-	 * be in a given logical location, but where it is rendered also depends on scale and camera placement
+	 * The work is reasonably simple. First, all backgrounds are rendered from
+	 * "furthest" to "closest"
+	 * Then, all sprites are rendered in order. Observe that the logical coordinates
+	 * are continuously
+	 * being translated to screen coordinates. Thus, how the universe is rendered is
+	 * determined by
+	 * the gui, but what is being rendered is determined by the universe. In other
+	 * words, a sprite may
+	 * be in a given logical location, but where it is rendered also depends on
+	 * scale and camera placement
 	 */
 	class AnimationPanel extends JPanel {
 
-		public void paintComponent(Graphics g)
-		{	
+		public void paintComponent(Graphics g) {
 
 			if (universe == null) {
 				return;
 			}
 
 			if (backgrounds != null) {
-				for (Background background: backgrounds) {
+				for (Background background : backgrounds) {
 					paintBackground(g, background);
 				}
 			}
@@ -506,14 +550,16 @@ public class AnimationFrame extends JFrame {
 					DisplayableSprite sprite = activeSprite;
 					if (sprite.getVisible()) {
 						if (sprite.getImage() != null) {
-							g.drawImage(sprite.getImage(), translateToScreenX(sprite.getMinX()), translateToScreenY(sprite.getMinY()), scaleLogicalX(sprite.getWidth()), scaleLogicalY(sprite.getHeight()), null);
-						}
-						else {
+							g.drawImage(sprite.getImage(), translateToScreenX(sprite.getMinX()),
+									translateToScreenY(sprite.getMinY()), scaleLogicalX(sprite.getWidth()),
+									scaleLogicalY(sprite.getHeight()), null);
+						} else {
 							g.setColor(Color.BLUE);
-							g.fillRect(translateToScreenX(sprite.getMinX()), translateToScreenY(sprite.getMinY()), scaleLogicalX(sprite.getWidth()), scaleLogicalY(sprite.getHeight()));
+							g.fillRect(translateToScreenX(sprite.getMinX()), translateToScreenY(sprite.getMinY()),
+									scaleLogicalX(sprite.getWidth()), scaleLogicalY(sprite.getHeight()));
 						}
 					}
-				}				
+				}
 			}
 
 			drawScreenGrid(g);
@@ -521,30 +567,32 @@ public class AnimationFrame extends JFrame {
 
 			paintAnimationPanel(g);
 
-			if (displayTiming == true) System.out.println(String.format("animation loop: %10s @ %6d  (+%4d ms)", "interface", System.currentTimeMillis() % 1000000, System.currentTimeMillis() - lastRefreshTime));
+			if (displayTiming == true)
+				System.out.println(String.format("animation loop: %10s @ %6d  (+%4d ms)", "interface",
+						System.currentTimeMillis() % 1000000, System.currentTimeMillis() - lastRefreshTime));
 
 		}
-		
+
 		private void drawScreenGrid(Graphics g) {
-			
+
 			if (showScreenGrid) {
-				Graphics2D g2 = (Graphics2D) g;				
-				for (int x = 0; x <= screenWidth; x+=50) {
+				Graphics2D g2 = (Graphics2D) g;
+				for (int x = 0; x <= screenWidth; x += 50) {
 					if (x % 100 == 0) {
-						g.setColor(Color.GRAY);						
+						g.setColor(Color.GRAY);
 					} else {
-						g.setColor(Color.DARK_GRAY);						
-					}			
+						g.setColor(Color.DARK_GRAY);
+					}
 					g.drawLine(x, 0, x, screenHeight);
 					g2.drawString(String.format("%3d", x),
 							x,
 							15);
 				}
-				for (int y = 0; y <= screenHeight; y+= 50) {
+				for (int y = 0; y <= screenHeight; y += 50) {
 					if (y % 100 == 0) {
-						g.setColor(Color.GRAY);						
+						g.setColor(Color.GRAY);
 					} else {
-						g.setColor(Color.DARK_GRAY);						
+						g.setColor(Color.DARK_GRAY);
 					}
 					g.drawLine(0, y, screenWidth, y);
 					g2.drawString(String.format("%3d", y),
@@ -552,58 +600,65 @@ public class AnimationFrame extends JFrame {
 							y);
 				}
 			}
-			
+
 		}
-	
-		
+
 		private void drawLogicalGrid(Graphics g) {
 
 			if (showLogicalGrid) {
-			
+
 				Graphics2D g2 = (Graphics2D) g;
-				
+
 				int minX = (int) (Math.floor(translateToLogicalX(0) / 50) * 50);
 				int minY = (int) (Math.floor(translateToLogicalY(0) / 50) * 50);
 				int maxX = (int) (Math.floor(translateToLogicalX(screenWidth) / 50) * 50);
 				int maxY = (int) (Math.floor(translateToLogicalY(screenHeight) / 50) * 50);
 				int midX = (minX + maxX) / 2;
 				int midY = (minY + maxY) / 2;
-	
-				for (int x = minX; x <= maxX; x+=50) {
+
+				for (int x = minX; x <= maxX; x += 50) {
 					if (x % 100 == 0) {
-						g.setColor(YELLOW);						
+						g.setColor(YELLOW);
 					} else {
-						g.setColor(DARK_YELLOW);						
-					}					
-					g.drawLine(translateToScreenX(x) , 0, translateToScreenX(x), screenHeight);
+						g.setColor(DARK_YELLOW);
+					}
+					g.drawLine(translateToScreenX(x), 0, translateToScreenX(x), screenHeight);
 					g2.drawString(String.format("%5d", x),
 							translateToScreenX(x),
 							15);
 				}
-				for (int y = minY; y <= maxY; y+= 50) {
+				for (int y = minY; y <= maxY; y += 50) {
 					if (y % 100 == 0) {
-						g.setColor(YELLOW);						
+						g.setColor(YELLOW);
 					} else {
-						g.setColor(DARK_YELLOW);						
+						g.setColor(DARK_YELLOW);
 					}
 					g.drawLine(0, translateToScreenY(y), screenWidth, translateToScreenY(y));
 					g2.drawString(String.format("%5d", y),
 							0,
 							translateToScreenY(y));
-				}						
+				}
 			}
 		}
 
 		/*
-		 * The algorithm for rendering a background may appear complex, but you can think of it as
-		 * 'tiling' the screen from top left to bottom right. Each time, the gui determines a screen coordinate
-		 * that has not yet been covered. It then asks the background (which is part of the universe) for the tile
-		 * that would cover the equivalent logical coordinate. This tile has height and width, which allows
-		 * the gui to draw the tile and to then move to the screen coordinate at the same minY and to the right of this tile.
+		 * The algorithm for rendering a background may appear complex, but you can
+		 * think of it as
+		 * 'tiling' the screen from top left to bottom right. Each time, the gui
+		 * determines a screen coordinate
+		 * that has not yet been covered. It then asks the background (which is part of
+		 * the universe) for the tile
+		 * that would cover the equivalent logical coordinate. This tile has height and
+		 * width, which allows
+		 * the gui to draw the tile and to then move to the screen coordinate at the
+		 * same minY and to the right of this tile.
 		 * Again, the background is asked for the tile that would cover this coordinate.
-		 * When eventually this coordinate is off the right hand edge of the screen, then move to the left of the screen
-		 * but below the previously drawn tile. Repeat until the entire panel is covered.
+		 * When eventually this coordinate is off the right hand edge of the screen,
+		 * then move to the left of the screen
+		 * but below the previously drawn tile. Repeat until the entire panel is
+		 * covered.
 		 */
+
 		private void paintBackground(Graphics g, Background background) {
 
     if (g == null || background == null || scale <= 0) {
@@ -612,6 +667,24 @@ public class AnimationFrame extends JFrame {
 
     g.setColor(Color.GRAY);
     g.fillRect(0, 0, screenWidth, screenHeight);
+
+    if (background instanceof BankBackground) {
+
+    BankBackground bank = (BankBackground) background;
+    Image image = bank.getImage();
+
+    if (image != null) {
+        int x = translateToScreenX(0);
+        int y = translateToScreenY(0);
+
+        int width = scaleLogicalX(image.getWidth(null) * 1.3);
+        int height = scaleLogicalY(image.getHeight(null) * 1.3);
+
+        g.drawImage(image, x, y, width, height, null);
+    }
+
+    return;
+}
 
     Tile firstTile = getBackgroundTile(background, 0, 0);
 
@@ -626,20 +699,16 @@ public class AnimationFrame extends JFrame {
     double logicalTop = logicalCenterY - screenOffsetY / scale;
 
     int startCol = (int) Math.floor(
-        (logicalLeft - shiftX) / firstTile.getWidth()
-    );
+            (logicalLeft - shiftX) / firstTile.getWidth());
 
     int startRow = (int) Math.floor(
-        (logicalTop - shiftY) / firstTile.getHeight()
-    );
+            (logicalTop - shiftY) / firstTile.getHeight());
 
     int colsToDraw = (int) Math.ceil(
-        screenWidth / (scale * firstTile.getWidth())
-    ) + 2;
+            screenWidth / (scale * firstTile.getWidth())) + 2;
 
     int rowsToDraw = (int) Math.ceil(
-        screenHeight / (scale * firstTile.getHeight())
-    ) + 2;
+            screenHeight / (scale * firstTile.getHeight())) + 2;
 
     for (int row = startRow; row < startRow + rowsToDraw; row++) {
 
@@ -652,8 +721,8 @@ public class AnimationFrame extends JFrame {
             }
 
             if (tile.getImage() == null ||
-                tile.getWidth() <= 0 ||
-                tile.getHeight() <= 0) {
+                    tile.getWidth() <= 0 ||
+                    tile.getHeight() <= 0) {
                 continue;
             }
 
@@ -664,23 +733,20 @@ public class AnimationFrame extends JFrame {
             int height = scaleLogicalY(tile.getHeight());
 
             g.drawImage(
-                tile.getImage(),
-                x,
-                y,
-                width,
-                height,
-                null
-            );
+                    tile.getImage(),
+                    x,
+                    y,
+                    width,
+                    height,
+                    null);
         }
     }
-}			
-
+}
 		private Tile getBackgroundTile(Background background, int col, int row) {
 			try {
 				java.lang.reflect.Method method = background.getClass().getMethod("getTile", int.class, int.class);
 				return (Tile) method.invoke(background, col, row);
-			}
-			catch (ReflectiveOperationException | ClassCastException e) {
+			} catch (ReflectiveOperationException | ClassCastException e) {
 				return null;
 			}
 		}
@@ -688,13 +754,16 @@ public class AnimationFrame extends JFrame {
 
 	protected int translateToScreenX(double logicalX) {
 		return screenOffsetX + scaleLogicalX(logicalX - logicalCenterX);
-	}		
+	}
+
 	protected int scaleLogicalX(double logicalX) {
 		return (int) Math.round(scale * logicalX);
 	}
+
 	protected int translateToScreenY(double logicalY) {
 		return screenOffsetY + scaleLogicalY(logicalY - logicalCenterY);
-	}		
+	}
+
 	protected int scaleLogicalY(double logicalY) {
 		return (int) Math.round(scale * logicalY);
 	}
@@ -703,21 +772,21 @@ public class AnimationFrame extends JFrame {
 		double offset = screenX - screenOffsetX;
 		return (offset / scale) + (universe != null ? universe.getXCenter() : 0);
 	}
+
 	protected double translateToLogicalY(int screenY) {
-		double offset = screenY - screenOffsetY ;
-		return (offset / scale) + (universe != null ? universe.getYCenter() : 0);		
+		double offset = screenY - screenOffsetY;
+		return (offset / scale) + (universe != null ? universe.getYCenter() : 0);
 	}
 
 	protected void contentPane_mouseMoved(MouseEvent e) {
 		Point point = this.getContentPane().getMousePosition();
 		if (point != null) {
-			MouseInput.screenX = point.x;		
+			MouseInput.screenX = point.x;
 			MouseInput.screenY = point.y;
 			MouseInput.logicalX = translateToLogicalX(MouseInput.screenX);
 			MouseInput.logicalY = translateToLogicalY(MouseInput.screenY);
-		}
-		else {
-			MouseInput.screenX = -1;		
+		} else {
+			MouseInput.screenX = -1;
 			MouseInput.screenY = -1;
 			MouseInput.logicalX = Double.NaN;
 			MouseInput.logicalY = Double.NaN;
@@ -730,16 +799,17 @@ public class AnimationFrame extends JFrame {
 		} else if (e.getButton() == MouseEvent.BUTTON3) {
 			MouseInput.rightButtonDown = true;
 		} else {
-			//DO NOTHING
+			// DO NOTHING
 		}
 	}
+
 	protected void thisContentPane_mouseReleased(MouseEvent e) {
 		if (e.getButton() == MouseEvent.BUTTON1) {
 			MouseInput.leftButtonDown = false;
 		} else if (e.getButton() == MouseEvent.BUTTON3) {
 			MouseInput.rightButtonDown = false;
 		} else {
-			//DO NOTHING
+			// DO NOTHING
 		}
 	}
 
@@ -753,26 +823,26 @@ public class AnimationFrame extends JFrame {
 		int newHeight = this.getBounds().height - 36;
 		int newWidth = this.getBounds().width - 20;
 
-		//TODO... if the screen is maximized, then scaled, then brought back to original size, the scale is lost
+		// TODO... if the screen is maximized, then scaled, then brought back to
+		// original size, the scale is lost
 
-		double heightScale = (double)newHeight / STANDARD_SCREEN_HEIGHT;
-		double widthScale = (double)newWidth / STANDARD_SCREEN_WIDTH;
+		double heightScale = (double) newHeight / STANDARD_SCREEN_HEIGHT;
+		double widthScale = (double) newWidth / STANDARD_SCREEN_WIDTH;
 
 		if (heightScale > widthScale) {
 			this.scale = previousScale * heightScale;
+		} else {
+			this.scale = previousScale * widthScale;
 		}
-		else {
-			this.scale = previousScale * widthScale;			
-		}
-		
+
 		this.panel.setSize(this.getBounds().width - 20, this.getBounds().height - 36);
 
 		this.screenHeight = newHeight;
 		this.screenWidth = newWidth;
 		screenOffsetX = screenWidth / 2;
 		screenOffsetY = screenHeight / 2;
-		
-		repositionComponents();		
+
+		repositionComponents();
 
 	}
 
@@ -787,10 +857,11 @@ public class AnimationFrame extends JFrame {
 		stopAnimation = true;
 		windowClosed = true;
 	}
+
 	protected void contentPane_mouseExited(MouseEvent e) {
 		contentPane_mouseMoved(e);
 	}
-	
+
 	public boolean getStopApplication() {
 		return stopApplication;
 	}
@@ -802,6 +873,5 @@ public class AnimationFrame extends JFrame {
 	public boolean getWindowClosed() {
 		return windowClosed;
 	}
-	
 
 }
