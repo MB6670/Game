@@ -51,7 +51,7 @@ public class AnimationFrame extends JFrame {
 
 	// scale at which to render the universe. When 1, each logical unit represents 1
 	// pixel in both x and y dimension
-	protected double scale = 1;
+	protected double scale = 1.3;
 	// used to keep record of the scale if the frame is resized
 	protected double previousScale = scale;
 	// point in universe on which the screen will center

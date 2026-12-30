@@ -65,7 +65,7 @@ public class MappedBackgroundUniverse implements Universe {
 	}
 
 	public double getScale() {
-		return 1;
+		return 1.3;
 	}
 
 	public double getXCenter() {
