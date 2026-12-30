@@ -11,10 +11,10 @@ public class MMBBackground implements Background {
 	protected static int TILE_WIDTH = 50;
 	protected static int TILE_HEIGHT = 50;
 
-	private Image fire;
-	private Image wall;
+	private Image table;
+	private Image walll;
 	private Image path;
-	private Image ice;
+	private Image wall;
 	private Image snow;
 	private int maxCols = 0;
 	private int maxRows = 0;
@@ -69,9 +69,9 @@ public class MMBBackground implements Background {
 		}
 
 		try {
-			this.fire = ImageIO.read(new File("res/mmb/fire_tile.jpg"));
-			this.wall = ImageIO.read(new File("res/mmb/wall_tile.jpg"));
-			this.ice = ImageIO.read(new File("res/mmb/ice_tile.jpg"));
+			this.table = ImageIO.read(new File("res/mmb/table.jpg"));
+			this.walll = ImageIO.read(new File("res/mmb/wall_tile.jpg"));
+			this.wall = ImageIO.read(new File("res/mmb/wall.png"));
 			this.path = ImageIO.read(new File("res/mmb/ground_tile.jpg"));
 			this.snow = ImageIO.read(new File("res/mmb/snow.jpg"));
 		}
@@ -91,13 +91,13 @@ public class MMBBackground implements Background {
 		} else if (map1[row][col] == 0) {
 			image = path;
 		} else if (map1[row][col] == 1) {
-			image = ice;
+			image = wall;
 		} else if (map1[row][col] == 2) {
-			image = fire;
+			image = table;
 		} else if (map1[row][col] == 3) {
 			image = snow;
 		} else if (map1[row][col] == 4) {
-			image = wall;
+			image = walll;
 		} else {
 			image = null;
 		}
