@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class ShellUniverse implements Universe {
+public class OutsideOfBankUniverse implements Universe {
 
 	private boolean complete = false;
 
@@ -20,7 +20,7 @@ public class ShellUniverse implements Universe {
 
 	private static final double SMOOTHING_FACTOR = 0.03;
 
-	public ShellUniverse() {
+	public OutsideOfBankUniverse() {
 
 		background = new BankBackground();
 
@@ -84,7 +84,7 @@ public class ShellUniverse implements Universe {
 		if (CollisionDetection.overlaps(player1, door)) {
 			if (!inDoor) {
 				inDoor = true;
-				animation.switchUniverse(MappedBackgroundUniverse.class.toString());
+				animation.switchUniverse(InsideOfBankUniverse.class.toString());
 			}
 		} else {
 			inDoor = false;

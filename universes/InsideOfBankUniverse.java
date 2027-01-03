@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.Random;
 
-public class MappedBackgroundUniverse implements Universe {
+public class InsideOfBankUniverse implements Universe {
 
 	private boolean complete = false;
 	private MMBBackground background = null;
@@ -44,7 +44,7 @@ public class MappedBackgroundUniverse implements Universe {
 		1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1}
 	};
 
-	public MappedBackgroundUniverse() {
+	public InsideOfBankUniverse() {
 		background = new MMBBackground();
 		barriers = ((MMBBackground) background).getBarriers();
 		backgrounds = new ArrayList<Background>();
